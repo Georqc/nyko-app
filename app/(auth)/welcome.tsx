@@ -39,7 +39,7 @@ export default function Index() {
 
         <TouchableOpacity
           style={styles.createAccount}
-          onPress={() => router.replace("/(onboarding)/step1")}
+          onPress={() => router.push("/(onboarding)/step1")}
         >
           <LinearGradient
             colors={Colors.buttonGradient}

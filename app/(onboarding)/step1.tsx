@@ -4,6 +4,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   TextInput,
+  Keyboard,
+  TouchableWithoutFeedback,
 } from "react-native";
 import { Image } from "react-native";
 import { useRouter } from "expo-router";
@@ -14,15 +16,15 @@ export default function Index() {
   const router = useRouter();
 
   return (
-    <LinearGradient
-      colors={Colors.appBackgroundGradient}
-      locations={[0, 0.58, 1]}
-      start={{ x: 0.2, y: 0 }}
-      end={{ x: 0.95, y: 1 }}
-      style={styles.container}
-    >
-      <View style={styles.middleContent}>
-        <View style={styles.logoSlogan}>
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <LinearGradient
+        colors={Colors.appBackgroundGradient}
+        locations={[0, 0.58, 1]}
+        start={{ x: 0.2, y: 0 }}
+        end={{ x: 0.95, y: 1 }}
+        style={styles.container}
+      >
+        <View style={styles.middleContent}>
           <Image
             source={require("@/assets/PhoneNumberIcon.png")}
             style={styles.phoneNumberIcon}
@@ -47,28 +49,32 @@ export default function Index() {
                 keyboardType="phone-pad"
                 placeholder="70 864 44 96"
                 placeholderTextColor="#aaa"
+                onSubmitEditing={Keyboard.dismiss}
               />
             </View>
           </View>
         </View>
-      </View>
 
-      <View style={styles.auth}>
-        <TouchableOpacity
-          style={styles.createAccount}
-          onPress={() => router.replace("/(onboarding)/step1")}
-        >
-          <LinearGradient
-            colors={Colors.buttonGradient}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={styles.createBtn}
+        <View style={styles.auth}>
+          <TouchableOpacity
+            style={styles.createAccount}
+            onPress={() => router.push("/(onboarding)/step2")}
           >
-            <Text style={styles.createBtnText}>Create Account</Text>
-          </LinearGradient>
-        </TouchableOpacity>
-      </View>
-    </LinearGradient>
+            <LinearGradient
+              colors={Colors.buttonGradient}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.createBtn}
+            >
+              <Image
+                source={require("@/assets/chevron-right.png")}
+                resizeMode="contain"
+              />
+            </LinearGradient>
+          </TouchableOpacity>
+        </View>
+      </LinearGradient>
+    </TouchableWithoutFeedback>
   );
 }
 
@@ -81,10 +87,6 @@ const styles = StyleSheet.create({
   middleContent: {
     flex: 1,
     justifyContent: "center",
-  },
-  logoSlogan: {
-    flexDirection: "column",
-    alignItems: "flex-start",
     gap: 20,
   },
 
@@ -142,7 +144,7 @@ const styles = StyleSheet.create({
 
   //Routing
   auth: {
-    alignItems: "center",
+    alignItems: "flex-end",
     gap: 20,
     paddingBottom: 8,
   },
@@ -150,22 +152,22 @@ const styles = StyleSheet.create({
 
   //Button
   createAccount: {
-    borderRadius: 20,
+    width: 64,
+    height: 64,
+    borderRadius: 32,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.25,
     shadowRadius: 30,
     elevation: 10,
+    overflow: "visible",
   },
+
   createBtn: {
-    paddingVertical: 14,
-    paddingHorizontal: 24,
-    borderRadius: 20,
-    overflow: "hidden",
-  },
-  createBtnText: {
-    color: Colors.buttonText,
-    fontSize: 13,
+    flex: 1,
+    borderRadius: 32,
+    justifyContent: "center",
+    alignItems: "center",
   },
   //Button
 });
