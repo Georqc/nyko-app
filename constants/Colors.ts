@@ -35,12 +35,12 @@ export const Colors = {
   chipBorder: "rgba(124, 58, 237, 0.25)",
   chipText: "#C4B5FD",
 
-  buttonGradient: ["#6D28D9", "#5B21B6"] as const,
-
   // Buttons
   buttonPrimaryStart: "#6D28D9",
   buttonPrimaryEnd: "#5B21B6",
   buttonText: "#F5F3FF",
+  buttonGradient: ["rgba(109,40,217,0)", "#5B21B6"] as const,
+  buttonDeny: "#221A3D",
 
   // Inputs
   inputBackground: "transparent",

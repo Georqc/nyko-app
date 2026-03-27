@@ -115,7 +115,7 @@ export default function Index() {
         <View style={styles.auth}>
           <TouchableOpacity
             style={styles.onboardingBtn}
-            onPress={() => router.push("/(onboarding)/step7")}
+            onPress={() => router.push("/(tabs)/applications")}
           >
             <LinearGradient
               colors={Colors.buttonGradient}

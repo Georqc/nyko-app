@@ -51,7 +51,12 @@ export default function Index() {
           </LinearGradient>
         </TouchableOpacity>
         <TouchableOpacity onPress={() => router.replace("/(tabs)/explore")}>
-          <Text style={styles.signInText}>Sign in</Text>
+          <Text
+            style={styles.signInText}
+            onPress={() => router.push("/(tabs)/applications")}
+          >
+            Sign in
+          </Text>
         </TouchableOpacity>
       </View>
     </LinearGradient>
