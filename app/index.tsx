@@ -5,6 +5,7 @@ import { useRouter } from "expo-router";
 import { useEffect } from "react";
 import { LinearGradient } from "expo-linear-gradient";
 import { Colors, Spacing, Typography } from "@/constants";
+import NykoIcon from "@/assets/nyko-icon.svg";
 
 export default function Index() {
   const router = useRouter();
@@ -26,11 +27,7 @@ export default function Index() {
       end={{ x: 0.95, y: 1 }}
       style={styles.container}
     >
-      <Image
-        source={require("@/assets/Nyko.png")}
-        style={styles.logo}
-        resizeMode="contain"
-      />
+      <NykoIcon style={styles.logo} />
 
       <Text style={styles.slogan}>
         {"Built by those who \nstarted where you are."}

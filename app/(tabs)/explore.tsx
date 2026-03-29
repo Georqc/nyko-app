@@ -1,0 +1,441 @@
+import { useState } from "react";
+import { mockJobs } from "@/data/mockJobs";
+import { navItems } from "@/data/navItems";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Keyboard,
+  TouchableWithoutFeedback,
+} from "react-native";
+import { Image } from "react-native";
+import { useRouter } from "expo-router";
+import { LinearGradient } from "expo-linear-gradient";
+import { BlurView } from "expo-blur";
+import { Colors, Spacing } from "@/constants";
+
+// SVG imports
+import ArrowReturnLeft from "@/assets/arrow-return-left-icon.svg";
+import SuitcaseIcon from "@/assets/suitcase-icon-chip.svg";
+import GeoIcon from "@/assets/geo-icon-chip.svg";
+import StarsIcon from "@/assets/stars-icon-skills.svg";
+import PiggyBankIcon from "@/assets/piggy-bank-icon-compensation.svg";
+import XIcon from "@/assets/x-lg-icon.svg";
+import CheckIcon from "@/assets/check-icon-skills.svg";
+
+interface Job {
+  id: number;
+  title: string;
+  company: string;
+  location: string;
+  season: string;
+  type: string;
+  description: string;
+  requirements: string[];
+  salary: string;
+  benefits: string[];
+}
+
+export default function Index() {
+  const router = useRouter();
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [appliedJobs, setAppliedJobs] = useState<Job[]>([]);
+
+  const currentJobs = mockJobs[currentIndex];
+
+  const [activeTab, setActiveTab] = useState(navItems[0].key);
+
+  if (!currentJobs) {
+    return (
+      <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+        <Text style={{ color: Colors.textPrimary }}>Inga fler jobb!</Text>
+      </View>
+    );
+  }
+
+  const handleApply = () => {
+    setAppliedJobs([...appliedJobs, currentJobs]);
+    setCurrentIndex(currentIndex + 1);
+  };
+
+  const handleSkip = () => {
+    setCurrentIndex(currentIndex + 1);
+  };
+
+  return (
+    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+      <LinearGradient
+        colors={Colors.appBackgroundGradient}
+        locations={[0, 0.58, 1]}
+        start={{ x: 0.2, y: 0 }}
+        end={{ x: 0.95, y: 1 }}
+        style={styles.container}
+      >
+        <View style={styles.middleContent}>
+          <View style={styles.companyWrapper}>
+            <View style={styles.companyTitle}>
+              <View style={styles.leftRow}>
+                <Image
+                  source={require("@/assets/spotify-icon.png")}
+                  style={styles.jobIcon}
+                  resizeMode="contain"
+                />
+                <View style={styles.companyHeader}>
+                  <Text style={styles.jobTitle}>
+                    {currentJobs.title || "Job not found"}
+                  </Text>
+                  <Text style={styles.companyName}>
+                    {currentJobs.company || "Company not found"}
+                  </Text>
+                </View>
+              </View>
+
+              <ArrowReturnLeft
+                width={20}
+                height={20}
+                color={Colors.iconAccent}
+              />
+            </View>
+
+            <View style={styles.chipsContainer}>
+              <View style={styles.chipOuter}>
+                <BlurView intensity={25} tint="dark" style={styles.chipInner}>
+                  <SuitcaseIcon
+                    width={12}
+                    height={12}
+                    color={Colors.iconSecondary}
+                  />
+                  <Text style={styles.chipText}>
+                    {currentJobs.season || "Season not found"}
+                  </Text>
+                </BlurView>
+              </View>
+
+              <View style={styles.chipOuter}>
+                <BlurView intensity={25} tint="dark" style={styles.chipInner}>
+                  <GeoIcon
+                    width={12}
+                    height={12}
+                    color={Colors.iconSecondary}
+                  />
+                  <Text style={styles.chipText}>
+                    {currentJobs.location || "Season not found"}
+                  </Text>
+                </BlurView>
+              </View>
+            </View>
+          </View>
+
+          <View style={styles.aboutContainer}>
+            <Text style={styles.aboutTitle}>About the job</Text>
+            <Text style={styles.description}>
+              {currentJobs.description || "Description not found"}
+            </Text>
+            <TouchableOpacity>
+              <Text style={styles.readDescriptionText}>Read more</Text>
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.requirementsSection}>
+            <View style={styles.sectionHeader}>
+              <StarsIcon width={16} height={16} color={Colors.iconAccent} />
+              <Text style={styles.sectionTitle}>Skills</Text>
+            </View>
+
+            <View style={styles.chipsContainer}>
+              {currentJobs.requirements.map((requirement, index) => (
+                <View key={index} style={styles.chipOuter}>
+                  <BlurView intensity={25} tint="dark" style={styles.chipInner}>
+                    <Text style={styles.chipText}>{requirement}</Text>
+                  </BlurView>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          <View style={styles.compensationSection}>
+            <View style={styles.sectionHeader}>
+              <PiggyBankIcon width={16} height={16} color={Colors.iconAccent} />
+              <Text style={styles.sectionTitle}>Compensation</Text>
+            </View>
+            <Text style={styles.salaryText}>{currentJobs.salary}</Text>
+          </View>
+
+          <View style={styles.compensationSection}>
+            <View style={styles.sectionHeader}>
+              <CheckIcon width={16} height={16} color={Colors.iconAccent} />
+              <Text style={styles.sectionTitle}>Benefits</Text>
+            </View>
+
+            <View style={styles.chipsContainer}>
+              {currentJobs.benefits.map((benefit, index) => (
+                <View key={index} style={styles.chipOuter}>
+                  <BlurView intensity={25} tint="dark" style={styles.chipInner}>
+                    <Text style={styles.chipText}>{benefit}</Text>
+                  </BlurView>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          <View style={styles.actionBtn}>
+            <TouchableOpacity style={styles.denyBtnOuter} onPress={handleSkip}>
+              <BlurView intensity={25} tint="dark" style={styles.denyBtnInner}>
+                <XIcon width={14} height={14} color={Colors.textSecondary} />
+                <Text style={styles.denyText}>Not for me</Text>
+              </BlurView>
+            </TouchableOpacity>
+
+            <TouchableOpacity style={styles.applyBtn} onPress={handleApply}>
+              <LinearGradient
+                colors={Colors.buttonGradient}
+                locations={[0, 1]}
+                start={{ x: 0, y: 0 }}
+                end={{ x: 1, y: 1 }}
+                style={styles.btnColor}
+              >
+                <Text style={styles.btnText}>Apply</Text>
+              </LinearGradient>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        <View style={styles.navContainer}>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            const isActive = activeTab === item.key;
+            return (
+              <TouchableOpacity
+                key={item.key}
+                onPress={() => router.push(item.route as any)}
+              >
+                <View style={[styles.navTabs, { opacity: isActive ? 1 : 0.6 }]}>
+                  <Icon width={25} height={20} color={Colors.iconPrimary} />
+                  <Text
+                    style={[styles.navLabel, { opacity: isActive ? 1 : 0.6 }]}
+                  >
+                    {item.label}
+                  </Text>
+                </View>
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      </LinearGradient>
+    </TouchableWithoutFeedback>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    paddingVertical: 60,
+    paddingBottom: 20,
+    paddingHorizontal: Spacing.screenPadding,
+  },
+  middleContent: {
+    flex: 1,
+    gap: 20,
+  },
+
+  //Job Post
+  companyWrapper: {
+    gap: 10,
+  },
+  companyTitle: {
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+  },
+  leftRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+  },
+  jobIcon: {
+    width: 40,
+    height: 35,
+  },
+  companyHeader: {
+    gap: 5,
+  },
+  jobTitle: {
+    fontSize: 15,
+    color: Colors.textPrimary,
+  },
+  companyName: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+  },
+  chipsContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 8,
+  },
+  chipOuter: {
+    borderRadius: 999,
+    overflow: "hidden",
+    borderWidth: 1,
+    borderColor: Colors.chipBorder,
+    backgroundColor: Colors.chipBackground,
+  },
+  chipInner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  chipText: {
+    fontSize: 13,
+    color: Colors.chipText,
+  },
+  //Job Post
+
+  //About Job
+  aboutContainer: {
+    width: "100%",
+    backgroundColor: Colors.cardBackground,
+    borderRadius: 20,
+    borderWidth: 1,
+    borderColor: Colors.surface,
+    padding: 15,
+    gap: 10,
+  },
+  aboutTitle: {
+    fontSize: 15,
+    color: Colors.textPrimary,
+    fontWeight: "semibold",
+  },
+  description: {
+    fontSize: 13,
+    color: Colors.textSecondary,
+  },
+  readDescriptionText: {
+    color: Colors.textMuted,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.textMuted,
+    paddingBottom: 1,
+    alignSelf: "flex-start",
+  },
+
+  //About Job
+
+  //Skills - Compensation - Benefits
+  requirementsSection: {
+    gap: 5,
+  },
+  sectionHeader: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 2,
+  },
+  sectionTitle: {
+    color: Colors.textPrimary,
+    fontWeight: "medium",
+    fontSize: 13,
+  },
+  compensationSection: {
+    gap: 5,
+  },
+  salaryText: {
+    color: Colors.textTertiary,
+    fontSize: 13,
+  },
+
+  //Skills
+
+  //Routing
+  auth: {
+    alignItems: "flex-end",
+    gap: 20,
+    paddingBottom: 8,
+  },
+  //Routing
+
+  //Button
+  actionBtn: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    gap: 40,
+    paddingTop: 20,
+  },
+  denyBtnOuter: {
+    width: 102,
+    height: 32,
+    borderRadius: 999,
+    overflow: "hidden",
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.25,
+    shadowRadius: 30,
+    borderWidth: 1,
+    borderColor: Colors.buttonBorderDeny,
+    backgroundColor: Colors.buttonDeny,
+    opacity: 0.5,
+  },
+
+  denyBtnInner: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: 6,
+  },
+  denyText: {
+    color: Colors.textSecondary,
+    fontWeight: "300",
+    fontSize: 13,
+  },
+
+  applyBtn: {
+    width: 102,
+    height: 32,
+    borderRadius: 32,
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.25,
+    shadowRadius: 30,
+    elevation: 10,
+    overflow: "visible",
+  },
+
+  btnColor: {
+    flex: 1,
+    borderRadius: 20,
+    justifyContent: "center",
+    alignItems: "center",
+  },
+  btnText: {
+    color: Colors.textPrimary,
+    fontWeight: "300",
+    fontSize: 13,
+  },
+  //Button
+
+  //Nav
+  navContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  navTabs: {
+    width: 75,
+    alignItems: "center",
+    gap: 5,
+  },
+  navLabel: {
+    color: Colors.textPrimary,
+    fontSize: 13,
+    marginTop: 2,
+  },
+  navIcons: {
+    width: 25,
+    height: 23,
+    tintColor: Colors.iconPrimary,
+  },
+  //Nav
+});

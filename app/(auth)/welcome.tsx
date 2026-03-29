@@ -4,6 +4,7 @@ import { Image } from "react-native";
 import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { Colors, Spacing, Typography } from "@/constants";
+import NykoIcon from "@/assets/nyko-icon.svg";
 
 export default function Index() {
   const router = useRouter();
@@ -18,12 +19,7 @@ export default function Index() {
     >
       <View style={styles.middleContent}>
         <View style={styles.logoSlogan}>
-          <Image
-            source={require("@/assets/Nyko.png")}
-            style={styles.logo}
-            resizeMode="contain"
-          />
-
+          <NykoIcon style={styles.logo} />
           <Text style={styles.slogan}>
             {"Built by those who \nstarted where you are."}
           </Text>
@@ -43,6 +39,7 @@ export default function Index() {
         >
           <LinearGradient
             colors={Colors.buttonGradient}
+            locations={[0, 1]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.createBtn}
@@ -50,10 +47,11 @@ export default function Index() {
             <Text style={styles.createBtnText}>Create Account</Text>
           </LinearGradient>
         </TouchableOpacity>
+
         <TouchableOpacity onPress={() => router.replace("/(tabs)/explore")}>
           <Text
             style={styles.signInText}
-            onPress={() => router.push("/(tabs)/applications")}
+            onPress={() => router.push("/(tabs)/explore")}
           >
             Sign in
           </Text>
@@ -76,6 +74,7 @@ const styles = StyleSheet.create({
   logoSlogan: {
     flexDirection: "row",
     alignItems: "center",
+    justifyContent: "center",
   },
   logo: {
     width: 120,
@@ -111,13 +110,18 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
   createBtn: {
-    paddingVertical: 14,
-    paddingHorizontal: 24,
+    width: 200,
+    height: 32,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
     borderRadius: 20,
-    overflow: "hidden",
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "visible",
   },
   createBtnText: {
     color: Colors.buttonText,
+    fontWeight: "300",
     fontSize: 13,
   },
   signInText: {

@@ -12,6 +12,8 @@ import { Image } from "react-native";
 import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { Colors, Spacing, Typography } from "@/constants";
+import LocationIcon from "@/assets/location-icon-onboarding.svg";
+import ChevronRight from "@/assets/chevron-right-onboarding.svg";
 
 export default function Index() {
   const router = useRouter();
@@ -38,10 +40,11 @@ export default function Index() {
       >
         <View style={styles.middleContent}>
           <View style={styles.logoTextContent}>
-            <Image
-              source={require("@/assets/location-icon-onboarding.png")}
-              style={styles.calendarIcon}
-              resizeMode="contain"
+            <LocationIcon
+              width={50}
+              height={50}
+              color={Colors.textPrimary}
+              fill="none"
             />
 
             <Text style={styles.headerText}>
@@ -115,18 +118,16 @@ export default function Index() {
         <View style={styles.auth}>
           <TouchableOpacity
             style={styles.onboardingBtn}
-            onPress={() => router.push("/(tabs)/applications")}
+            onPress={() => router.push("/(tabs)/explore")}
           >
             <LinearGradient
               colors={Colors.buttonGradient}
+              locations={[0, 1]}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.nextBtn}
             >
-              <Image
-                source={require("@/assets/chevron-right.png")}
-                resizeMode="contain"
-              />
+              <ChevronRight width={20} height={20} />
             </LinearGradient>
           </TouchableOpacity>
         </View>

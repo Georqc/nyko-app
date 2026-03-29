@@ -32,7 +32,7 @@ export const Colors = {
 
   // Chips
   chipBackground: "rgba(34, 26, 61, 0.20)", // #221A3D @ 20%
-  chipBorder: "rgba(124, 58, 237, 0.25)",
+  chipBorder: "rgba(124, 58, 237, 0.25)", // 7C3AED @ 25%
   chipText: "#C4B5FD",
 
   // Buttons
@@ -41,6 +41,7 @@ export const Colors = {
   buttonText: "#F5F3FF",
   buttonGradient: ["rgba(109,40,217,0)", "#5B21B6"] as const,
   buttonDeny: "#221A3D",
+  buttonBorderDeny: "rgba(124, 58, 237, 0.7)",
 
   // Inputs
   inputBackground: "transparent",
