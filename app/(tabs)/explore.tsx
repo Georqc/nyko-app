@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { mockJobs } from "@/data/mockJobs";
 import { navItems } from "@/data/navItems";
 import {
@@ -6,14 +6,15 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  Keyboard,
-  TouchableWithoutFeedback,
+  ScrollView,
+  Image,
 } from "react-native";
-import { Image } from "react-native";
 import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
 import { Colors, Spacing } from "@/constants";
+import FilterSheet from "@/app/components/FilterSheet";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 // SVG imports
 import ArrowReturnLeft from "@/assets/arrow-return-left-icon.svg";
@@ -23,6 +24,9 @@ import StarsIcon from "@/assets/stars-icon-skills.svg";
 import PiggyBankIcon from "@/assets/piggy-bank-icon-compensation.svg";
 import XIcon from "@/assets/x-lg-icon.svg";
 import CheckIcon from "@/assets/check-icon-skills.svg";
+import SlidersIcon from "@/assets/sliders-icon-filter.svg";
+import BottomSheet from "@gorhom/bottom-sheet";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 interface Job {
   id: number;
@@ -39,13 +43,14 @@ interface Job {
 
 export default function Index() {
   const router = useRouter();
+  const { bottom } = useSafeAreaInsets();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [appliedJobs, setAppliedJobs] = useState<Job[]>([]);
+  const filterSheetRef = useRef<BottomSheet>(null);
+  const [activeTab, setActiveTab] = useState(navItems[0].key);
 
   const currentJobs = mockJobs[currentIndex];
-
-  const [activeTab, setActiveTab] = useState(navItems[0].key);
 
   if (!currentJobs) {
     return (
@@ -65,7 +70,7 @@ export default function Index() {
   };
 
   return (
-    <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+    <GestureHandlerRootView style={{ flex: 1 }}>
       <LinearGradient
         colors={Colors.appBackgroundGradient}
         locations={[0, 0.58, 1]}
@@ -73,174 +78,251 @@ export default function Index() {
         end={{ x: 0.95, y: 1 }}
         style={styles.container}
       >
-        <View style={styles.middleContent}>
-          <View style={styles.companyWrapper}>
-            <View style={styles.companyTitle}>
-              <View style={styles.leftRow}>
-                <Image
-                  source={require("@/assets/spotify-icon.png")}
-                  style={styles.jobIcon}
-                  resizeMode="contain"
+        <View style={styles.screenContent}>
+          <ScrollView
+            style={styles.scrollView}
+            contentContainerStyle={[
+              styles.scrollContent,
+              { paddingBottom: 110 + bottom },
+            ]}
+            showsVerticalScrollIndicator={false}
+          >
+            <TouchableOpacity onPress={() => filterSheetRef.current?.expand()}>
+              <SlidersIcon width={20} height={20} color={Colors.iconAccent} />
+            </TouchableOpacity>
+
+            <View style={styles.companyWrapper}>
+              <View style={styles.companyTitle}>
+                <View style={styles.leftRow}>
+                  <Image
+                    source={require("@/assets/spotify-icon.png")}
+                    style={styles.jobIcon}
+                    resizeMode="contain"
+                  />
+                  <View style={styles.companyHeader}>
+                    <Text style={styles.jobTitle}>
+                      {currentJobs.title || "Job not found"}
+                    </Text>
+                    <Text style={styles.companyName}>
+                      {currentJobs.company || "Company not found"}
+                    </Text>
+                  </View>
+                </View>
+
+                <ArrowReturnLeft
+                  width={20}
+                  height={20}
+                  color={Colors.iconAccent}
                 />
-                <View style={styles.companyHeader}>
-                  <Text style={styles.jobTitle}>
-                    {currentJobs.title || "Job not found"}
-                  </Text>
-                  <Text style={styles.companyName}>
-                    {currentJobs.company || "Company not found"}
-                  </Text>
-                </View>
               </View>
 
-              <ArrowReturnLeft
-                width={20}
-                height={20}
-                color={Colors.iconAccent}
-              />
-            </View>
-
-            <View style={styles.chipsContainer}>
-              <View style={styles.chipOuter}>
-                <BlurView intensity={25} tint="dark" style={styles.chipInner}>
-                  <SuitcaseIcon
-                    width={12}
-                    height={12}
-                    color={Colors.iconSecondary}
-                  />
-                  <Text style={styles.chipText}>
-                    {currentJobs.season || "Season not found"}
-                  </Text>
-                </BlurView>
-              </View>
-
-              <View style={styles.chipOuter}>
-                <BlurView intensity={25} tint="dark" style={styles.chipInner}>
-                  <GeoIcon
-                    width={12}
-                    height={12}
-                    color={Colors.iconSecondary}
-                  />
-                  <Text style={styles.chipText}>
-                    {currentJobs.location || "Season not found"}
-                  </Text>
-                </BlurView>
-              </View>
-            </View>
-          </View>
-
-          <View style={styles.aboutContainer}>
-            <Text style={styles.aboutTitle}>About the job</Text>
-            <Text style={styles.description}>
-              {currentJobs.description || "Description not found"}
-            </Text>
-            <TouchableOpacity>
-              <Text style={styles.readDescriptionText}>Read more</Text>
-            </TouchableOpacity>
-          </View>
-
-          <View style={styles.requirementsSection}>
-            <View style={styles.sectionHeader}>
-              <StarsIcon width={16} height={16} color={Colors.iconAccent} />
-              <Text style={styles.sectionTitle}>Skills</Text>
-            </View>
-
-            <View style={styles.chipsContainer}>
-              {currentJobs.requirements.map((requirement, index) => (
-                <View key={index} style={styles.chipOuter}>
-                  <BlurView intensity={25} tint="dark" style={styles.chipInner}>
-                    <Text style={styles.chipText}>{requirement}</Text>
+              <View style={styles.chipsContainer}>
+                <LinearGradient
+                  colors={[
+                    "rgba(255, 255, 255, 0.12)",
+                    "rgba(124, 58, 237, 0.20)",
+                  ]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.chipGradientBorder}
+                >
+                  <BlurView intensity={80} tint="dark" style={styles.chipInner}>
+                    <SuitcaseIcon
+                      width={12}
+                      height={12}
+                      color={Colors.iconSecondary}
+                    />
+                    <Text style={styles.chipText}>
+                      {currentJobs.season || "Season not found"}
+                    </Text>
                   </BlurView>
-                </View>
-              ))}
-            </View>
-          </View>
+                </LinearGradient>
 
-          <View style={styles.compensationSection}>
-            <View style={styles.sectionHeader}>
-              <PiggyBankIcon width={16} height={16} color={Colors.iconAccent} />
-              <Text style={styles.sectionTitle}>Compensation</Text>
-            </View>
-            <Text style={styles.salaryText}>{currentJobs.salary}</Text>
-          </View>
-
-          <View style={styles.compensationSection}>
-            <View style={styles.sectionHeader}>
-              <CheckIcon width={16} height={16} color={Colors.iconAccent} />
-              <Text style={styles.sectionTitle}>Benefits</Text>
-            </View>
-
-            <View style={styles.chipsContainer}>
-              {currentJobs.benefits.map((benefit, index) => (
-                <View key={index} style={styles.chipOuter}>
-                  <BlurView intensity={25} tint="dark" style={styles.chipInner}>
-                    <Text style={styles.chipText}>{benefit}</Text>
+                <LinearGradient
+                  colors={[
+                    "rgba(255, 255, 255, 0.12)",
+                    "rgba(124, 58, 237, 0.20)",
+                  ]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.chipGradientBorder}
+                >
+                  <BlurView intensity={80} tint="dark" style={styles.chipInner}>
+                    <GeoIcon
+                      width={12}
+                      height={12}
+                      color={Colors.iconSecondary}
+                    />
+                    <Text style={styles.chipText}>
+                      {currentJobs.location || "Location not found"}
+                    </Text>
                   </BlurView>
-                </View>
-              ))}
+                </LinearGradient>
+              </View>
             </View>
-          </View>
 
-          <View style={styles.actionBtn}>
-            <TouchableOpacity style={styles.denyBtnOuter} onPress={handleSkip}>
-              <BlurView intensity={25} tint="dark" style={styles.denyBtnInner}>
-                <XIcon width={14} height={14} color={Colors.textSecondary} />
-                <Text style={styles.denyText}>Not for me</Text>
-              </BlurView>
-            </TouchableOpacity>
+            <LinearGradient
+              colors={["rgba(255, 255, 255, 0.12)", "rgba(124, 58, 237, 0.20)"]}
+              start={{ x: 0, y: 0 }}
+              end={{ x: 1, y: 1 }}
+              style={styles.aboutGradientBorder}
+            >
+              <View style={styles.aboutContainer}>
+                <Text style={styles.aboutTitle}>About the job</Text>
+                <Text style={styles.description}>
+                  {currentJobs.description || "Description not found"}
+                </Text>
+                <TouchableOpacity>
+                  <Text style={styles.readDescriptionText}>Read more</Text>
+                </TouchableOpacity>
+              </View>
+            </LinearGradient>
 
-            <TouchableOpacity style={styles.applyBtn} onPress={handleApply}>
-              <LinearGradient
-                colors={Colors.buttonGradient}
-                locations={[0, 1]}
-                start={{ x: 0, y: 0 }}
-                end={{ x: 1, y: 1 }}
-                style={styles.btnColor}
-              >
-                <Text style={styles.btnText}>Apply</Text>
-              </LinearGradient>
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        <View style={styles.navContainer}>
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = activeTab === item.key;
-            return (
-              <TouchableOpacity
-                key={item.key}
-                onPress={() => router.push(item.route as any)}
-              >
-                <View style={[styles.navTabs, { opacity: isActive ? 1 : 0.6 }]}>
-                  <Icon width={25} height={20} color={Colors.iconPrimary} />
-                  <Text
-                    style={[styles.navLabel, { opacity: isActive ? 1 : 0.6 }]}
+            <View style={styles.requirementsSection}>
+              <View style={styles.sectionHeader}>
+                <StarsIcon width={16} height={16} color={Colors.iconAccent} />
+                <Text style={styles.sectionTitle}>Skills</Text>
+              </View>
+              <View style={styles.chipsContainer}>
+                {currentJobs.requirements.map((requirement, index) => (
+                  <LinearGradient
+                    key={index}
+                    colors={[
+                      "rgba(255, 255, 255, 0.12)",
+                      "rgba(124, 58, 237, 0.20)",
+                    ]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.chipGradientBorder}
                   >
-                    {item.label}
-                  </Text>
-                </View>
+                    <BlurView
+                      intensity={80}
+                      tint="dark"
+                      style={styles.chipInner}
+                    >
+                      <Text style={styles.chipText}>{requirement}</Text>
+                    </BlurView>
+                  </LinearGradient>
+                ))}
+              </View>
+            </View>
+
+            <View style={styles.compensationSection}>
+              <View style={styles.sectionHeader}>
+                <PiggyBankIcon
+                  width={16}
+                  height={16}
+                  color={Colors.iconAccent}
+                />
+                <Text style={styles.sectionTitle}>Compensation</Text>
+              </View>
+              <Text style={styles.salaryText}>{currentJobs.salary}</Text>
+            </View>
+
+            <View style={styles.compensationSection}>
+              <View style={styles.sectionHeader}>
+                <CheckIcon width={16} height={16} color={Colors.iconAccent} />
+                <Text style={styles.sectionTitle}>Benefits</Text>
+              </View>
+              <View style={styles.chipsContainer}>
+                {currentJobs.benefits.map((benefit, index) => (
+                  <LinearGradient
+                    key={index}
+                    colors={[
+                      "rgba(255, 255, 255, 0.12)",
+                      "rgba(124, 58, 237, 0.20)",
+                    ]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.chipGradientBorder}
+                  >
+                    <BlurView
+                      intensity={80}
+                      tint="dark"
+                      style={styles.chipInner}
+                    >
+                      <Text style={styles.chipText}>{benefit}</Text>
+                    </BlurView>
+                  </LinearGradient>
+                ))}
+              </View>
+            </View>
+
+            <View style={styles.actionBtn}>
+              <TouchableOpacity
+                style={styles.denyBtnOuter}
+                onPress={handleSkip}
+              >
+                <BlurView
+                  intensity={25}
+                  tint="dark"
+                  style={styles.denyBtnInner}
+                >
+                  <XIcon width={14} height={14} color={Colors.textSecondary} />
+                  <Text style={styles.denyText}>Not for me</Text>
+                </BlurView>
               </TouchableOpacity>
-            );
-          })}
+
+              <TouchableOpacity style={styles.applyBtn} onPress={handleApply}>
+                <LinearGradient
+                  colors={Colors.buttonGradient}
+                  locations={[0, 1]}
+                  start={{ x: 0, y: 0 }}
+                  end={{ x: 1, y: 1 }}
+                  style={styles.btnColor}
+                >
+                  <Text style={styles.btnText}>Apply</Text>
+                </LinearGradient>
+              </TouchableOpacity>
+            </View>
+          </ScrollView>
+
+          <View style={[styles.navContainer, { paddingBottom: bottom || 20 }]}>
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeTab === item.key;
+              return (
+                <TouchableOpacity
+                  key={item.key}
+                  onPress={() => {
+                    setActiveTab(item.key);
+                    router.push(item.route as any);
+                  }}
+                >
+                  <View
+                    style={[styles.navTabs, { opacity: isActive ? 1 : 0.6 }]}
+                  >
+                    <Icon width={25} height={20} color={Colors.iconPrimary} />
+                    <Text style={styles.navLabel}>{item.label}</Text>
+                  </View>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
         </View>
+
+        <FilterSheet ref={filterSheetRef} />
       </LinearGradient>
-    </TouchableWithoutFeedback>
+    </GestureHandlerRootView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingVertical: 60,
-    paddingBottom: 20,
+  },
+  screenContent: {
+    flex: 1,
+    paddingTop: 60,
     paddingHorizontal: Spacing.screenPadding,
   },
-  middleContent: {
+  scrollView: {
     flex: 1,
+  },
+  scrollContent: {
     gap: 20,
   },
 
-  //Job Post
   companyWrapper: {
     gap: 10,
   },
@@ -273,32 +355,37 @@ const styles = StyleSheet.create({
   chipsContainer: {
     flexDirection: "row",
     alignItems: "center",
+    flexWrap: "wrap",
     gap: 8,
   },
-  chipOuter: {
+  chipGradientBorder: {
     borderRadius: 999,
+    padding: 1,
     overflow: "hidden",
-    borderWidth: 1,
-    borderColor: Colors.chipBorder,
-    backgroundColor: Colors.chipBackground,
   },
   chipInner: {
+    borderRadius: 999,
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
     paddingHorizontal: 10,
     paddingVertical: 5,
+    backgroundColor: "rgba(34, 26, 61, 0.55)",
+    overflow: "hidden",
   },
   chipText: {
     fontSize: 13,
     color: Colors.chipText,
   },
-  //Job Post
 
-  //About Job
+  aboutGradientBorder: {
+    borderRadius: 20,
+    padding: 1,
+    overflow: "hidden",
+  },
   aboutContainer: {
     width: "100%",
-    backgroundColor: Colors.cardBackground,
+    backgroundColor: Colors.cardBackgroundLight,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: Colors.surface,
@@ -308,7 +395,7 @@ const styles = StyleSheet.create({
   aboutTitle: {
     fontSize: 15,
     color: Colors.textPrimary,
-    fontWeight: "semibold",
+    fontWeight: "600",
   },
   description: {
     fontSize: 13,
@@ -322,9 +409,6 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
   },
 
-  //About Job
-
-  //Skills - Compensation - Benefits
   requirementsSection: {
     gap: 5,
   },
@@ -335,7 +419,7 @@ const styles = StyleSheet.create({
   },
   sectionTitle: {
     color: Colors.textPrimary,
-    fontWeight: "medium",
+    fontWeight: "500",
     fontSize: 13,
   },
   compensationSection: {
@@ -346,23 +430,12 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
 
-  //Skills
-
-  //Routing
-  auth: {
-    alignItems: "flex-end",
-    gap: 20,
-    paddingBottom: 8,
-  },
-  //Routing
-
-  //Button
   actionBtn: {
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
     gap: 40,
-    paddingTop: 20,
+    paddingVertical: 15,
   },
   denyBtnOuter: {
     width: 102,
@@ -378,7 +451,6 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.buttonDeny,
     opacity: 0.5,
   },
-
   denyBtnInner: {
     flex: 1,
     flexDirection: "row",
@@ -391,7 +463,6 @@ const styles = StyleSheet.create({
     fontWeight: "300",
     fontSize: 13,
   },
-
   applyBtn: {
     width: 102,
     height: 32,
@@ -403,7 +474,6 @@ const styles = StyleSheet.create({
     elevation: 10,
     overflow: "visible",
   },
-
   btnColor: {
     flex: 1,
     borderRadius: 20,
@@ -415,12 +485,17 @@ const styles = StyleSheet.create({
     fontWeight: "300",
     fontSize: 13,
   },
-  //Button
 
-  //Nav
   navContainer: {
+    position: "absolute",
+    left: Spacing.screenPadding,
+    right: Spacing.screenPadding,
+    bottom: 0,
     flexDirection: "row",
     justifyContent: "space-between",
+    paddingTop: 12,
+    borderTopWidth: 1,
+    borderTopColor: Colors.surface,
   },
   navTabs: {
     width: 75,
@@ -432,10 +507,4 @@ const styles = StyleSheet.create({
     fontSize: 13,
     marginTop: 2,
   },
-  navIcons: {
-    width: 25,
-    height: 23,
-    tintColor: Colors.iconPrimary,
-  },
-  //Nav
 });

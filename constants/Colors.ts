@@ -11,11 +11,12 @@ export const Colors = {
   // Backgrounds
   appBackgroundGradient: ["#191C26", "#35205F", "#6D3FCB"] as const,
 
-  // Solid bakgrund (för vanliga Views)
+  // Solid background (for the Views)
   appBackground: "#5B21B6", // eller "rgba(91, 33, 182, 0.5)"
 
   // Surfaces / Cards
-  cardBackground: "rgba(28, 20, 51, 0.95)", // Card base
+  cardBackground: "rgba(28, 20, 51, 0.95)", // #1C1433 with 95% opacity Card base
+  cardBackgroundLight: "rgba(34, 26, 61, 0.55)", // #221A3D with 55% opacity
   surface: "rgba(124, 58, 237, 0.15)", // Surface fill (15% look in design)
 
   // Text
@@ -54,7 +55,11 @@ export const Colors = {
   iconSecondary: "#C4B5FD",
   iconAccent: "#A78BFA",
 
-  // Status (kan användas senare)
+  // Preferences
+  filterBackground: "rgba(42, 31, 77, 0.95)", // #2A1F4D @ 95%
+  filterIcon: "rgba(196, 181, 253, 0.7)", // #C4B5FD @ 70%
+
+  // Status
   success: "#22C55E",
   error: "#EF4444",
   warning: "#F59E0B",
