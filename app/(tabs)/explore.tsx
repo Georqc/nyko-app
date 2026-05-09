@@ -1,6 +1,7 @@
 import { useState, useRef } from "react";
 import { mockJobs } from "@/data/mockJobs";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { useJobs } from "../context/JobContext";
 import {
   View,
   Text,
@@ -41,11 +42,10 @@ interface Job {
 }
 
 export default function Index() {
-  const router = useRouter();
   const { bottom } = useSafeAreaInsets();
 
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [appliedJobs, setAppliedJobs] = useState<Job[]>([]);
+  const { addAppliedJob } = useJobs();
   const [skippedJobs, setSkippedJobs] = useState<Job[]>([]);
 
   const filterSheetRef = useRef<BottomSheet>(null);
@@ -54,9 +54,10 @@ export default function Index() {
   >({});
 
   const currentJobs = mockJobs[currentIndex];
+  const CurrentJobIcon = currentJobs?.icon;
 
   const handleApply = () => {
-    setAppliedJobs([...appliedJobs, currentJobs]);
+    addAppliedJob(currentJobs);
     setCurrentIndex(currentIndex + 1);
   };
 
@@ -67,8 +68,6 @@ export default function Index() {
 
   const handleUndo = () => {
     if (skippedJobs.length === 0) return;
-    console.log("currentIndex before:", currentIndex);
-    console.log("skippedJobs:", skippedJobs);
     setCurrentIndex(currentIndex - 1);
     setSkippedJobs(skippedJobs.slice(0, -1));
   };
@@ -112,11 +111,15 @@ export default function Index() {
               <View style={styles.companyWrapper}>
                 <View style={styles.companyTitle}>
                   <View style={styles.leftRow}>
-                    <Image
-                      source={require("@/assets/spotify-icon.png")}
-                      style={styles.jobIcon}
-                      resizeMode="contain"
-                    />
+                    <View style={styles.jobIconContainer}>
+                      {CurrentJobIcon && (
+                        <CurrentJobIcon
+                          width={40}
+                          height={35}
+                          preserveAspectRatio="xMidYMid meet"
+                        />
+                      )}
+                    </View>
                     <View style={styles.companyHeader}>
                       <Text style={styles.jobTitle}>
                         {currentJobs.title || "Job not found"}
@@ -358,9 +361,12 @@ const styles = StyleSheet.create({
     alignItems: "center",
     gap: 5,
   },
-  jobIcon: {
+  jobIconContainer: {
     width: 40,
     height: 35,
+    justifyContent: "center",
+    alignItems: "center",
+    overflow: "visible",
   },
   companyHeader: {
     gap: 5,
