@@ -30,8 +30,19 @@ yarn-error.*
 .DS_Store
 *.pem
 
+# Mock/private data
+data/mockJobs.ts
+data/mockPref.ts
+*.mock.ts
+*.mock.tsx
+mockData.ts
+
+# Private branding assets
+assets/nyko-icon.svg
+
 # local env files
-.env*.local
+.env
+.env.*
 
 # typescript
 *.tsbuildinfo
