@@ -8,14 +8,14 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  Image,
 } from "react-native";
-import { useRouter } from "expo-router";
 import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
 import { Colors, Spacing } from "@/constants";
 import FilterSheet from "@/app/components/FilterSheet";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+
+import BottomSheet from "@gorhom/bottom-sheet";
 
 // SVG imports
 import ArrowReturnLeft from "@/assets/arrow-return-left-icon.svg";
@@ -26,7 +26,7 @@ import PiggyBankIcon from "@/assets/piggy-bank-icon-compensation.svg";
 import XIcon from "@/assets/x-lg-icon.svg";
 import CheckIcon from "@/assets/check-icon-skills.svg";
 import SlidersIcon from "@/assets/sliders-icon-filter.svg";
-import BottomSheet from "@gorhom/bottom-sheet";
+import CalendarIcon from "@/assets/calendar-icon-chip.svg";
 
 interface Job {
   id: number;
@@ -47,6 +47,7 @@ export default function Index() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const { addAppliedJob } = useJobs();
   const [skippedJobs, setSkippedJobs] = useState<Job[]>([]);
+  const [isExpanded, setIsExpanded] = useState(false);
 
   const filterSheetRef = useRef<BottomSheet>(null);
   const [selectedFilters, setSelectedFilters] = useState<
@@ -71,6 +72,11 @@ export default function Index() {
     setCurrentIndex(currentIndex - 1);
     setSkippedJobs(skippedJobs.slice(0, -1));
   };
+
+  const description = currentJobs?.description || "Description not found";
+
+  const readLess =
+    description.length > 500 ? description.slice(0, 500) + "..." : description;
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -120,6 +126,8 @@ export default function Index() {
                         />
                       )}
                     </View>
+
+                    {/* COMPANY TITLE */}
                     <View style={styles.companyHeader}>
                       <Text style={styles.jobTitle}>
                         {currentJobs.title || "Job not found"}
@@ -143,6 +151,7 @@ export default function Index() {
                   </TouchableOpacity>
                 </View>
 
+                {/* COMPANY INFORMATION */}
                 <View style={styles.chipsContainer}>
                   <LinearGradient
                     colors={[
@@ -159,6 +168,31 @@ export default function Index() {
                       style={styles.chipInner}
                     >
                       <SuitcaseIcon
+                        width={12}
+                        height={12}
+                        color={Colors.iconSecondary}
+                      />
+                      <Text style={styles.chipText}>
+                        {currentJobs.type || "Location not found"}
+                      </Text>
+                    </BlurView>
+                  </LinearGradient>
+
+                  <LinearGradient
+                    colors={[
+                      "rgba(255, 255, 255, 0.12)",
+                      "rgba(124, 58, 237, 0.20)",
+                    ]}
+                    start={{ x: 0, y: 0 }}
+                    end={{ x: 1, y: 1 }}
+                    style={styles.chipGradientBorder}
+                  >
+                    <BlurView
+                      intensity={80}
+                      tint="dark"
+                      style={styles.chipInner}
+                    >
+                      <CalendarIcon
                         width={12}
                         height={12}
                         color={Colors.iconSecondary}
@@ -208,11 +242,17 @@ export default function Index() {
                 <View style={styles.aboutContainer}>
                   <Text style={styles.aboutTitle}>About the job</Text>
                   <Text style={styles.description}>
-                    {currentJobs.description || "Description not found"}
+                    {isExpanded ? description : readLess}
                   </Text>
-                  <TouchableOpacity>
-                    <Text style={styles.readDescriptionText}>Read more</Text>
-                  </TouchableOpacity>
+                  {description.length > 500 && (
+                    <TouchableOpacity
+                      onPress={() => setIsExpanded(!isExpanded)}
+                    >
+                      <Text style={styles.readDescriptionText}>
+                        {isExpanded ? "Read less" : "Read more"}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
                 </View>
               </LinearGradient>
 
@@ -234,7 +274,7 @@ export default function Index() {
                       style={styles.chipGradientBorder}
                     >
                       <BlurView
-                        intensity={80}
+                        intensity={40}
                         tint="dark"
                         style={styles.chipInner}
                       >
@@ -275,7 +315,7 @@ export default function Index() {
                       style={styles.chipGradientBorder}
                     >
                       <BlurView
-                        intensity={80}
+                        intensity={40}
                         tint="dark"
                         style={styles.chipInner}
                       >

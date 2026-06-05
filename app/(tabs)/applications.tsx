@@ -7,7 +7,6 @@ import {
   StyleSheet,
   TouchableOpacity,
   ScrollView,
-  Image,
 } from "react-native";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { LinearGradient } from "expo-linear-gradient";
@@ -18,11 +17,18 @@ import { BlurView } from "expo-blur";
 import PiggyBankIcon from "@/assets/piggy-bank-icon-compensation.svg";
 import CheckIcon from "@/assets/check-icon-skills.svg";
 import StarsIcon from "@/assets/stars-icon-skills.svg";
+import SuitcaseIcon from "@/assets/suitcase-icon-chip.svg";
+import CalendarIcon from "@/assets/calendar-icon-chip.svg";
+import GeoIcon from "@/assets/geo-icon-chip.svg";
 
 export default function Applications() {
   const { appliedJobs } = useJobs();
 
-  const [activeStatus, setActiveStatus] = useState("Applied");
+  const [expandedJobId, setExpandedJobId] = useState<number | string | null>(
+    null,
+  );
+
+  const [jobStatuses, setJobStatuses] = useState<Record<number, string>>({});
   const applicationStatuses = ["Applied", "Interview", "Offer"];
 
   return (
@@ -50,6 +56,10 @@ export default function Applications() {
                 {appliedJobs.map((job) => {
                   const Icon = job.icon;
 
+                  const readLess =
+                    job.description.slice(0, 500).trimEnd() + "...";
+                  const isExpanded = expandedJobId === job.id;
+
                   return (
                     <LinearGradient
                       key={job.id}
@@ -62,17 +72,97 @@ export default function Applications() {
                       style={styles.jobGradientBorder}
                     >
                       <View style={styles.jobContainer}>
-                        <View style={styles.leftRow}>
-                          <Icon width={40} height={35} />
+                        <View style={styles.companyTitle}>
+                          <View style={styles.leftRow}>
+                            <Icon width={40} height={35} />
 
-                          <View style={styles.companyHeader}>
-                            <Text style={styles.jobTitle}>
-                              {job.title || "Job not found"}
-                            </Text>
+                            <View style={styles.companyHeader}>
+                              <Text style={styles.jobTitle}>
+                                {job.title || "Job not found"}
+                              </Text>
 
-                            <Text style={styles.companyName}>
-                              {job.company || "Company not found"}
-                            </Text>
+                              <Text style={styles.companyName}>
+                                {job.company || "Company not found"}
+                              </Text>
+                            </View>
+                          </View>
+
+                          {/* COMPANY INFORMATION */}
+                          <View style={styles.chipsContainer}>
+                            <LinearGradient
+                              colors={[
+                                "rgba(255, 255, 255, 0.12)",
+                                "rgba(124, 58, 237, 0.20)",
+                              ]}
+                              start={{ x: 0, y: 0 }}
+                              end={{ x: 1, y: 1 }}
+                              style={styles.chipGradientBorder}
+                            >
+                              <BlurView
+                                intensity={80}
+                                tint="dark"
+                                style={styles.chipInner}
+                              >
+                                <SuitcaseIcon
+                                  width={12}
+                                  height={12}
+                                  color={Colors.iconSecondary}
+                                />
+                                <Text style={styles.chipText}>
+                                  {job.type || "Location not found"}
+                                </Text>
+                              </BlurView>
+                            </LinearGradient>
+
+                            <LinearGradient
+                              colors={[
+                                "rgba(255, 255, 255, 0.12)",
+                                "rgba(124, 58, 237, 0.20)",
+                              ]}
+                              start={{ x: 0, y: 0 }}
+                              end={{ x: 1, y: 1 }}
+                              style={styles.chipGradientBorder}
+                            >
+                              <BlurView
+                                intensity={80}
+                                tint="dark"
+                                style={styles.chipInner}
+                              >
+                                <CalendarIcon
+                                  width={12}
+                                  height={12}
+                                  color={Colors.iconSecondary}
+                                />
+                                <Text style={styles.chipText}>
+                                  {job.season || "Season not found"}
+                                </Text>
+                              </BlurView>
+                            </LinearGradient>
+
+                            <LinearGradient
+                              colors={[
+                                "rgba(255, 255, 255, 0.12)",
+                                "rgba(124, 58, 237, 0.20)",
+                              ]}
+                              start={{ x: 0, y: 0 }}
+                              end={{ x: 1, y: 1 }}
+                              style={styles.chipGradientBorder}
+                            >
+                              <BlurView
+                                intensity={80}
+                                tint="dark"
+                                style={styles.chipInner}
+                              >
+                                <GeoIcon
+                                  width={12}
+                                  height={12}
+                                  color={Colors.iconSecondary}
+                                />
+                                <Text style={styles.chipText}>
+                                  {job.location || "Location not found"}
+                                </Text>
+                              </BlurView>
+                            </LinearGradient>
                           </View>
                         </View>
 
@@ -81,12 +171,18 @@ export default function Applications() {
                           <Text style={styles.aboutTitle}>About the job</Text>
 
                           <Text style={styles.description}>
-                            {job.description || "Description not found"}
+                            {isExpanded ? job.description : readLess}
                           </Text>
 
-                          <TouchableOpacity>
+                          <TouchableOpacity
+                            onPress={() => {
+                              console.log("Clicked");
+
+                              setExpandedJobId(isExpanded ? null : job.id);
+                            }}
+                          >
                             <Text style={styles.readDescriptionText}>
-                              Read more
+                              {isExpanded ? "Read less" : "Read more"}
                             </Text>
                           </TouchableOpacity>
                         </View>
@@ -186,7 +282,10 @@ export default function Applications() {
                           </Text>
                           <View style={styles.chipsContainer}>
                             {applicationStatuses.map((status, index) => {
-                              const isActive = activeStatus === status;
+                              const currentStatus =
+                                jobStatuses[job.id] || "Applied";
+
+                              const isActive = currentStatus === status;
 
                               return (
                                 <View
@@ -198,7 +297,12 @@ export default function Applications() {
                                   }}
                                 >
                                   <TouchableOpacity
-                                    onPress={() => setActiveStatus(status)}
+                                    onPress={() =>
+                                      setJobStatuses((prev) => ({
+                                        ...prev,
+                                        [job.id]: status,
+                                      }))
+                                    }
                                   >
                                     <LinearGradient
                                       colors={
@@ -296,6 +400,12 @@ const styles = StyleSheet.create({
     borderColor: Colors.surface,
     padding: 15,
     gap: 20,
+  },
+  companyTitle: {
+    flexDirection: "column",
+    alignItems: "flex-start",
+    width: "100%",
+    gap: 10,
   },
   aboutTitle: {
     fontSize: 15,

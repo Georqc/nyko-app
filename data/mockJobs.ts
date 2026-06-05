@@ -25,7 +25,8 @@ export const mockJobs = [
     season: "Spring 2027",
     icon: IkeaIcon,
     type: "Hybrid",
-    description: "Vi söker just nu en praktikant som vill växa med oss...",
+    description:
+      "Vi söker en engagerad Fullstack Intern som vill vara med och skapa nästa generations användarupplevelser hos oss på Spotify. Under din praktik kommer du att arbeta nära vårt produkt- och designteam för att utveckla moderna, responsiva och användarvänliga gränssnitt. Du får möjlighet att bidra till riktiga projekt, skriva produktionskod och lära dig av erfarna utvecklare i en snabb och innovativ miljö. Vi värdesätter nyfikenhet, kreativitet och en vilja att utvecklas – både tekniskt och personligt. Detta är en perfekt möjlighet för dig som vill få praktisk erfarenhet och bygga en stark grund inom frontend-utveckling.",
     requirements: ["React", "Node.js", "MongoDB"],
     salary: "Unpaid internship",
     benefits: ["Free lunch", "Wellness Benefits"],
@@ -38,7 +39,8 @@ export const mockJobs = [
     season: "Fall 2026",
     icon: CloudTechIcon,
     type: "On-site",
-    description: "Vi söker just nu en praktikant som vill växa med oss...",
+    description:
+      "Vi söker en engagerad Backend Developer Intern som vill vara med och skapa nästa generations användarupplevelser hos oss på Spotify. Under din praktik kommer du att arbeta nära vårt produkt- och designteam för att utveckla moderna, responsiva och användarvänliga gränssnitt. Du får möjlighet att bidra till riktiga projekt, skriva produktionskod och lära dig av erfarna utvecklare i en snabb och innovativ miljö. Vi värdesätter nyfikenhet, kreativitet och en vilja att utvecklas – både tekniskt och personligt. Detta är en perfekt möjlighet för dig som vill få praktisk erfarenhet och bygga en stark grund inom frontend-utveckling.",
     requirements: ["Node.js", "SQL", "REST API"],
     salary: "Unpaid internship",
     benefits: ["Free lunch", "Wellness Benefits"],
