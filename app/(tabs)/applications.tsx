@@ -176,8 +176,6 @@ export default function Applications() {
 
                           <TouchableOpacity
                             onPress={() => {
-                              console.log("Clicked");
-
                               setExpandedJobId(isExpanded ? null : job.id);
                             }}
                           >

@@ -7,6 +7,7 @@ import { Colors, Spacing } from "@/constants";
 export default function NavBar() {
   const pathname = usePathname();
   const router = useRouter();
+
   const { bottom } = useSafeAreaInsets();
 
   return (
@@ -17,7 +18,7 @@ export default function NavBar() {
         return (
           <TouchableOpacity
             key={item.key}
-            onPress={() => router.push(item.route as any)}
+            onPress={() => router.replace(`/(tabs)/${item.route}`)}
           >
             <View style={[styles.navTabs, { opacity: isActive ? 1 : 0.6 }]}>
               <Icon width={25} height={20} color={Colors.iconPrimary} />
