@@ -11,18 +11,17 @@ export const navItems: {
   icon: ComponentType<SvgProps>;
   route: string;
 }[] = [
-  { key: "explore", label: "Explore", icon: ExploreIcon, route: "/explore" },
+  { key: "explore", label: "Explore", icon: ExploreIcon, route: "explore" },
   {
     key: "applications",
     label: "Applications",
     icon: ApplicationsIcon,
-    route: "/applications",
+    route: "applications",
   },
   {
-    key: "analytics",
-    label: "Analytics",
-    icon: AnalyticsIcon,
-    route: "/analytics",
+    key: "profile",
+    label: "Profile",
+    icon: ProfileIcon,
+    route: "profile",
   },
-  { key: "profile", label: "Profile", icon: ProfileIcon, route: "/profile" },
 ];
