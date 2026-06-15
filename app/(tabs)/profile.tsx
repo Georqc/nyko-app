@@ -19,7 +19,7 @@ export default function Profile() {
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
 
   const aboutMe =
-    "Det här är en test text där vi kan läsa vidare och klicka på Read More om det krävs Det här är en test text där vi kan läsa vidare och klicka på Read More om det krävsDet här är en test text där vi kan läsa vidare och klicka på Read More om det krävs Det här är en test text där vi kan läsa vidare och klicka på Read More om det krävs";
+    "My name is George Saad, and while my official title is System Developer. \n\nI like to think of myself as a professional problem solver. I bring diverse experience from industries such as retail, restaurants, security, and logistics.\n\nMy educational background includes programs like Network Engineering and my current studies in System Development at University West. \n\nThese have strengthened my skills in Java, C#, PHP, front-end development, mobile applications, and areas like data structures, testing, debugging, and database management.";
 
   const readLess =
     aboutMe.length > 500 ? aboutMe.slice(0, 500) + "..." : aboutMe;
