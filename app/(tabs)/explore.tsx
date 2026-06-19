@@ -163,7 +163,7 @@ export default function Index() {
                     style={styles.chipGradientBorder}
                   >
                     <BlurView
-                      intensity={80}
+                      intensity={20}
                       tint="dark"
                       style={styles.chipInner}
                     >
@@ -188,7 +188,7 @@ export default function Index() {
                     style={styles.chipGradientBorder}
                   >
                     <BlurView
-                      intensity={80}
+                      intensity={20}
                       tint="dark"
                       style={styles.chipInner}
                     >
@@ -213,7 +213,7 @@ export default function Index() {
                     style={styles.chipGradientBorder}
                   >
                     <BlurView
-                      intensity={80}
+                      intensity={20}
                       tint="dark"
                       style={styles.chipInner}
                     >
@@ -274,7 +274,7 @@ export default function Index() {
                       style={styles.chipGradientBorder}
                     >
                       <BlurView
-                        intensity={40}
+                        intensity={20}
                         tint="dark"
                         style={styles.chipInner}
                       >
@@ -315,7 +315,7 @@ export default function Index() {
                       style={styles.chipGradientBorder}
                     >
                       <BlurView
-                        intensity={40}
+                        intensity={20}
                         tint="dark"
                         style={styles.chipInner}
                       >
@@ -332,7 +332,7 @@ export default function Index() {
                   onPress={handleSkip}
                 >
                   <BlurView
-                    intensity={25}
+                    intensity={20}
                     tint="dark"
                     style={styles.denyBtnInner}
                   >
